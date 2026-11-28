@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111916">
-  <meta name="description" content="セキュリティ芸人アスースンに聞きたい100の質問。セキュリティ、エンジニアリング、YouTube、相方、プライベートまで。確定済み100問を公開中。">
+  <meta name="description" content="セキュリティ芸人アスースンに聞きたい100の質問。セキュリティ、エンジニアリング、YouTube、相方、プライベートまで。収録しやすい順に並べた100問を公開中。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="セキュリティ芸人アスースンに聞きたい100の質問">
   <meta property="og:description" content="セキュリティの話からピー音案件まで。確定済み100問。全質問が揃いました。">
@@ -80,6 +80,14 @@
     .filter-chip[aria-pressed="true"]{background:var(--acid);border-color:var(--acid);color:#132015}
     .filter-chip[aria-pressed="true"] span{color:#425b3f}
     .question-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .chapter-divider{grid-column:1/-1;display:flex;align-items:end;justify-content:space-between;gap:18px;padding:25px 4px 13px;border-bottom:1px solid #547055;scroll-margin-top:150px;margin-top:10px}
+    .chapter-divider:first-child{margin-top:0}
+    .chapter-title{display:flex;gap:17px;align-items:start}
+    .chapter-index{font:800 18px var(--mono);color:var(--acid);line-height:1.7;letter-spacing:-.03em}
+    .chapter-divider h3{margin:0;font-size:20px;font-weight:850;letter-spacing:-.035em;line-height:1.5}
+    .chapter-divider p{color:#91a994;font-size:12px;margin:5px 0 0;line-height:1.6}
+    .chapter-range{font:700 11px var(--mono);color:#8da98f;white-space:nowrap}
+    .chapter-divider[hidden]{display:none!important}
     .question-card{position:relative;display:flex;flex-direction:column;min-height:220px;background:#1a251e;border:1px solid #354638;border-radius:16px;padding:22px 22px 16px;transition:background .2s,border-color .2s,transform .2s;scroll-margin-top:150px}
     .question-card:hover{background:#202e24;border-color:#7d9f75;transform:translateY(-2px)}
     .question-card:target{border-color:var(--acid);box-shadow:0 0 0 2px #d9ff7a24;background:#253726}
@@ -120,7 +128,7 @@
     .toast{position:fixed;right:24px;bottom:22px;z-index:80;padding:12px 18px;color:#142015;background:var(--acid);border-radius:11px;box-shadow:0 10px 35px #0008;font-size:13px;font-weight:800;opacity:0;transform:translateY(15px);pointer-events:none;transition:all .2s}
     .toast.show{opacity:1;transform:translateY(0)}
     @media(max-width:1000px){.hero-grid{grid-template-columns:minmax(0,1fr) 270px;gap:20px}.hero-panel{min-height:320px}.big-stat strong{font-size:112px}.question-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:680px){.wrap{width:min(100% - 30px,1180px)}.masthead-inner{min-height:66px}.site-label{display:none}.wordmark{font-size:11px}.mark{width:30px;height:30px}.masthead .btn{padding:9px 13px}.hero{padding:46px 0 52px}.hero-grid{display:block}.hero-panel{display:none}h1{font-size:clamp(37px,8.8vw,61px)}h1 .subline{font-size:.53em}.hero-description{font-size:13px;margin:25px 0 25px}.hero-actions .btn{font-size:12px}.library{padding-top:41px}.section-heading{align-items:end}.toolbar{padding-top:12px}.toolbar-row{flex-wrap:wrap}.search-wrap{flex:1 0 100%;order:0}.toolbar-row .btn{flex:1;min-height:44px;order:1}.filter-list{margin-right:-15px}.question-grid{grid-template-columns:1fr;gap:11px}.question-card{min-height:0;padding:19px 19px 14px}.question-copy{margin:14px 0 22px;font-size:16px}.endnote{display:block}.dot-row{margin-top:17px}.footer-inner{display:block}.footer-inner span{display:block;margin-top:8px}.privacy{font-size:11px}}
+    @media(max-width:680px){.chapter-divider{align-items:start;padding-top:23px}.chapter-divider h3{font-size:17px}.chapter-title{gap:10px}.chapter-range{font-size:10px}.wrap{width:min(100% - 30px,1180px)}.masthead-inner{min-height:66px}.site-label{display:none}.wordmark{font-size:11px}.mark{width:30px;height:30px}.masthead .btn{padding:9px 13px}.hero{padding:46px 0 52px}.hero-grid{display:block}.hero-panel{display:none}h1{font-size:clamp(37px,8.8vw,61px)}h1 .subline{font-size:.53em}.hero-description{font-size:13px;margin:25px 0 25px}.hero-actions .btn{font-size:12px}.library{padding-top:41px}.section-heading{align-items:end}.toolbar{padding-top:12px}.toolbar-row{flex-wrap:wrap}.search-wrap{flex:1 0 100%;order:0}.toolbar-row .btn{flex:1;min-height:44px;order:1}.filter-list{margin-right:-15px}.question-grid{grid-template-columns:1fr;gap:11px}.question-card{min-height:0;padding:19px 19px 14px}.question-copy{margin:14px 0 22px;font-size:16px}.endnote{display:block}.dot-row{margin-top:17px}.footer-inner{display:block}.footer-inner span{display:block;margin-top:8px}.privacy{font-size:11px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
   </style>
 </head>
@@ -141,7 +149,7 @@
         <div>
           <p class="eyebrow"><span class="tiny-led"></span> THE UNFILTERED INTERVIEW PROJECT</p>
           <h1 id="hero-title"><span class="subline">セキュリティ芸人アスースンに聞きたい</span><span class="accent">100</span>の質問<span class="accent">。</span></h1>
-          <p class="hero-description">セキュリティの話。コードの話。お笑いの話。相方の話。<br>そして、ピー音が必要かもしれない話まで。</p>
+          <p class="hero-description">セキュリティの話。コードの話。お笑いの話。相方の話。<br>100問すべてを、実際の収録を想定した順番に並べました。</p>
           <div class="hero-actions"><a class="btn btn-primary" href="#library">質問をすべて見る <span aria-hidden="true">↘</span></a><button class="btn" id="pick-hero" type="button">ランダムに1問引く <span aria-hidden="true">↗</span></button></div>
         </div>
         <div class="hero-panel" aria-label="100問確定、全質問が揃いました">
@@ -177,505 +185,518 @@
           </div>
         </div>
         <div class="question-grid" id="questions">
-          <article class="question-card" id="q-1" data-cat="Y" data-num="1" data-uid="1">
+          <div class="chapter-divider" id="chapter-1" data-chapter="1"><div class="chapter-title"><span class="chapter-index">01</span><div><h3>ウォームアップと原点</h3><p>まずは人となりと、ここまでの道のりから。</p></div></div><span class="chapter-range">Q001–Q014</span></div>
+<article class="question-card" id="q-1" data-cat="Y" data-num="1" data-chapter="1" data-uid="1">
    <div class="question-top"><span class="question-number">Q001</span><span class="question-category">YouTube・お笑い</span></div>
    <p class="question-copy">芸名は？</p>
    <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="1" aria-label="質問1のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-2" data-cat="D" data-num="2" data-uid="2">
+<article class="question-card" id="q-2" data-cat="D" data-num="2" data-chapter="1" data-uid="2">
    <div class="question-top"><span class="question-number">Q002</span><span class="question-category">開発・AI</span></div>
    <p class="question-copy">普段の仕事は？</p>
    <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="2" aria-label="質問2のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-3" data-cat="D" data-num="3" data-uid="3">
+<article class="question-card" id="q-94" data-cat="D" data-num="3" data-chapter="1" data-uid="94">
    <div class="question-top"><span class="question-number">Q003</span><span class="question-category">開発・AI</span></div>
-   <p class="question-copy">普段使っているテキストエディタは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="3" aria-label="質問3のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+   <p class="question-copy">プログラミングをはじめたキッカケ</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="94" aria-label="質問3のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-4" data-cat="D" data-num="4" data-uid="4">
-   <div class="question-top"><span class="question-number">Q004</span><span class="question-category">開発・AI</span></div>
-   <p class="question-copy">好きなプログラミング言語は？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="4" aria-label="質問4のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-102" data-cat="P" data-num="4" data-chapter="1" data-uid="102">
+   <div class="question-top"><span class="question-number">Q004</span><span class="question-category">プライベート</span></div>
+   <p class="question-copy">好きだった大学の授業は？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="102" aria-label="質問4のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-5" data-cat="W" data-num="5" data-uid="5">
-   <div class="question-top"><span class="question-number">Q005</span><span class="question-category">もしも・大喜利</span></div>
-   <p class="question-copy">自分を脆弱性に例えると？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="5" aria-label="質問5のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-40" data-cat="P" data-num="5" data-chapter="1" data-uid="40">
+   <div class="question-top"><span class="question-number">Q005</span><span class="question-category">プライベート</span></div>
+   <p class="question-copy">学生時代やり残したことは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="40" aria-label="質問5のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-6" data-cat="W" data-num="6" data-uid="6">
-   <div class="question-top"><span class="question-number">Q006</span><span class="question-category">もしも・大喜利</span></div>
-   <p class="question-copy">自分をOSI参照モデルに例えるとしたら何？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="6" aria-label="質問6のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-45" data-cat="P" data-num="6" data-chapter="1" data-uid="45">
+   <div class="question-top"><span class="question-number">Q006</span><span class="question-category">プライベート</span></div>
+   <p class="question-copy">プログラマーでなかったら何をしていたと思う？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="45" aria-label="質問6のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-7" data-cat="D" data-num="7" data-uid="7">
-   <div class="question-top"><span class="question-number">Q007</span><span class="question-category">開発・AI</span></div>
-   <p class="question-copy">エンジニアを目指す中高生・学生に一言</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="7" aria-label="質問7のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-15" data-cat="Y" data-num="7" data-chapter="1" data-uid="15">
+   <div class="question-top"><span class="question-number">Q007</span><span class="question-category">YouTube・お笑い</span></div>
+   <p class="question-copy">YouTubeを始めたきっかけは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="15" aria-label="質問7のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-8" data-cat="S" data-num="8" data-uid="8">
+<article class="question-card" id="q-17" data-cat="S" data-num="8" data-chapter="1" data-uid="17">
    <div class="question-top"><span class="question-number">Q008</span><span class="question-category">セキュリティ</span></div>
-   <p class="question-copy">好きな現代暗号は？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="8" aria-label="質問8のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+   <p class="question-copy">セキュリティに興味を持ったきっかけは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="17" aria-label="質問8のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-9" data-cat="D" data-num="9" data-uid="9">
-   <div class="question-top"><span class="question-number">Q009</span><span class="question-category">開発・AI</span></div>
-   <p class="question-copy">よく使うAIエージェントは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="9" aria-label="質問9のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-39" data-cat="S" data-num="9" data-chapter="1" data-uid="39">
+   <div class="question-top"><span class="question-number">Q009</span><span class="question-category">セキュリティ</span></div>
+   <p class="question-copy">セキュリティキャンプで思い出に残っていることは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="39" aria-label="質問9のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-10" data-cat="D" data-num="10" data-uid="10">
-   <div class="question-top"><span class="question-number">Q010</span><span class="question-category">開発・AI</span></div>
-   <p class="question-copy">自分の開発環境のこだわりは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="10" aria-label="質問10のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-5" data-cat="W" data-num="10" data-chapter="1" data-uid="5">
+   <div class="question-top"><span class="question-number">Q010</span><span class="question-category">もしも・大喜利</span></div>
+   <p class="question-copy">自分を脆弱性に例えると？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="5" aria-label="質問10のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-11" data-cat="Y" data-num="11" data-uid="11">
-   <div class="question-top"><span class="question-number">Q011</span><span class="question-category">YouTube・お笑い</span></div>
-   <p class="question-copy">好きなYouTuberは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="11" aria-label="質問11のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-6" data-cat="W" data-num="11" data-chapter="1" data-uid="6">
+   <div class="question-top"><span class="question-number">Q011</span><span class="question-category">もしも・大喜利</span></div>
+   <p class="question-copy">自分をOSI参照モデルに例えるとしたら何？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="6" aria-label="質問11のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-12" data-cat="Y" data-num="12" data-uid="12">
+<article class="question-card" id="q-12" data-cat="Y" data-num="12" data-chapter="1" data-uid="12">
    <div class="question-top"><span class="question-number">Q012</span><span class="question-category">YouTube・お笑い</span></div>
    <p class="question-copy">好きなお笑い芸人は？</p>
    <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="12" aria-label="質問12のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-13" data-cat="D" data-num="13" data-uid="13">
-   <div class="question-top"><span class="question-number">Q013</span><span class="question-category">開発・AI</span></div>
-   <p class="question-copy">なんでもいいからプロジェクトに参加できるとしたら何に参加したい？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="13" aria-label="質問13のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-11" data-cat="Y" data-num="13" data-chapter="1" data-uid="11">
+   <div class="question-top"><span class="question-number">Q013</span><span class="question-category">YouTube・お笑い</span></div>
+   <p class="question-copy">好きなYouTuberは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="11" aria-label="質問13のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-14" data-cat="H" data-num="14" data-uid="14">
-   <div class="question-top"><span class="question-number">Q014</span><span class="question-category">相方・人間関係</span></div>
-   <p class="question-copy">いっせい（相方）の好きなところは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="14" aria-label="質問14のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-85" data-cat="Y" data-num="14" data-chapter="1" data-uid="85">
+   <div class="question-top"><span class="question-number">Q014</span><span class="question-category">YouTube・お笑い</span></div>
+   <p class="question-copy">好きなアニメは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="85" aria-label="質問14のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-15" data-cat="Y" data-num="15" data-uid="15">
-   <div class="question-top"><span class="question-number">Q015</span><span class="question-category">YouTube・お笑い</span></div>
-   <p class="question-copy">YouTubeを始めたきっかけは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="15" aria-label="質問15のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+
+          <div class="chapter-divider" id="chapter-2" data-chapter="2"><div class="chapter-title"><span class="chapter-index">02</span><div><h3>開発者としてのこだわり</h3><p>仕事道具から本番障害、エンジニアとしての価値観まで。</p></div></div><span class="chapter-range">Q015–Q037</span></div>
+<article class="question-card" id="q-10" data-cat="D" data-num="15" data-chapter="2" data-uid="10">
+   <div class="question-top"><span class="question-number">Q015</span><span class="question-category">開発・AI</span></div>
+   <p class="question-copy">自分の開発環境のこだわりは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="10" aria-label="質問15のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-16" data-cat="Y" data-num="16" data-uid="16">
-   <div class="question-top"><span class="question-number">Q016</span><span class="question-category">YouTube・お笑い</span></div>
-   <p class="question-copy">過小評価されていると思う自分の動画は？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="16" aria-label="質問16のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-3" data-cat="D" data-num="16" data-chapter="2" data-uid="3">
+   <div class="question-top"><span class="question-number">Q016</span><span class="question-category">開発・AI</span></div>
+   <p class="question-copy">普段使っているテキストエディタは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="3" aria-label="質問16のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-17" data-cat="S" data-num="17" data-uid="17">
-   <div class="question-top"><span class="question-number">Q017</span><span class="question-category">セキュリティ</span></div>
-   <p class="question-copy">セキュリティに興味を持ったきっかけは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="17" aria-label="質問17のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-4" data-cat="D" data-num="17" data-chapter="2" data-uid="4">
+   <div class="question-top"><span class="question-number">Q017</span><span class="question-category">開発・AI</span></div>
+   <p class="question-copy">好きなプログラミング言語は？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="4" aria-label="質問17のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-18" data-cat="S" data-num="18" data-uid="18">
-   <div class="question-top"><span class="question-number">Q018</span><span class="question-category">セキュリティ</span></div>
-   <p class="question-copy">一番嫌いな脆弱性の種類は？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="18" aria-label="質問18のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-19" data-cat="S" data-num="19" data-uid="19">
-   <div class="question-top"><span class="question-number">Q019</span><span class="question-category">セキュリティ</span></div>
-   <p class="question-copy">自分のパスワード管理方法は？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="19" aria-label="質問19のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-20" data-cat="S" data-num="20" data-uid="20">
-   <div class="question-top"><span class="question-number">Q020</span><span class="question-category">セキュリティ</span></div>
-   <p class="question-copy">一番好きなHTTPステータスコードは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="20" aria-label="質問20のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-21" data-cat="D" data-num="21" data-uid="21">
-   <div class="question-top"><span class="question-number">Q021</span><span class="question-category">開発・AI</span></div>
+<article class="question-card" id="q-21" data-cat="D" data-num="18" data-chapter="2" data-uid="21">
+   <div class="question-top"><span class="question-number">Q018</span><span class="question-category">開発・AI</span></div>
    <p class="question-copy">逆に絶対に書きたくない言語は？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="21" aria-label="質問21のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="21" aria-label="質問18のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-22" data-cat="D" data-num="22" data-uid="22">
-   <div class="question-top"><span class="question-number">Q022</span><span class="question-category">開発・AI</span></div>
-   <p class="question-copy">今までで一番ひどかったバグは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="22" aria-label="質問22のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-23" data-cat="W" data-num="23" data-uid="23">
-   <div class="question-top"><span class="question-number">Q023</span><span class="question-category">もしも・大喜利</span></div>
-   <p class="question-copy">自分の人生にCVSSを付けるなら何点？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="23" aria-label="質問23のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-25" data-cat="Y" data-num="24" data-uid="25">
-   <div class="question-top"><span class="question-number">Q024</span><span class="question-category">YouTube・お笑い</span></div>
-   <p class="question-copy">コメントで一番嬉しかった言葉は？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="25" aria-label="質問24のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-26" data-cat="Y" data-num="25" data-uid="26">
-   <div class="question-top"><span class="question-number">Q025</span><span class="question-category">YouTube・お笑い</span></div>
-   <p class="question-copy">コメントで一番傷ついた言葉は？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="26" aria-label="質問25のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-27" data-cat="Y" data-num="26" data-uid="27">
-   <div class="question-top"><span class="question-number">Q026</span><span class="question-category">YouTube・お笑い</span></div>
-   <p class="question-copy">コラボしてみたいYouTuberは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="27" aria-label="質問26のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-28" data-cat="P" data-num="27" data-uid="28">
-   <div class="question-top"><span class="question-number">Q027</span><span class="question-category">プライベート</span></div>
-   <p class="question-copy">好きな異性のタイプは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="28" aria-label="質問27のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-29" data-cat="P" data-num="28" data-uid="29">
-   <div class="question-top"><span class="question-number">Q028</span><span class="question-category">プライベート</span></div>
-   <p class="question-copy">人生で一番恥ずかしかった出来事は？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="29" aria-label="質問28のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-30" data-cat="P" data-num="29" data-uid="30">
-   <div class="question-top"><span class="question-number">Q029</span><span class="question-category">プライベート</span></div>
-   <p class="question-copy">10年後、何をしていたい？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="30" aria-label="質問29のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-31" data-cat="W" data-num="30" data-uid="31">
-   <div class="question-top"><span class="question-number">Q030</span><span class="question-category">もしも・大喜利</span></div>
-   <p class="question-copy">明日世界が終わるなら何をする？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="31" aria-label="質問30のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-32" data-cat="W" data-num="31" data-uid="32">
-   <div class="question-top"><span class="question-number">Q031</span><span class="question-category">もしも・大喜利</span></div>
-   <p class="question-copy">もし自分がマルウェアだったら、どんな挙動をする？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="32" aria-label="質問31のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-33" data-cat="W" data-num="32" data-uid="33">
-   <div class="question-top"><span class="question-number">Q032</span><span class="question-category">もしも・大喜利</span></div>
-   <p class="question-copy">もし神様に一つだけIssueを立てられるなら？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="33" aria-label="質問32のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-34" data-cat="S" data-num="33" data-uid="34">
-   <div class="question-top"><span class="question-number">Q033</span><span class="question-category">セキュリティ</span></div>
-   <p class="question-copy">人類に強制適用したいセキュリティポリシーは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="34" aria-label="質問33のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-35" data-cat="W" data-num="34" data-uid="35">
-   <div class="question-top"><span class="question-number">Q034</span><span class="question-category">もしも・大喜利</span></div>
+<article class="question-card" id="q-35" data-cat="W" data-num="19" data-chapter="2" data-uid="35">
+   <div class="question-top"><span class="question-number">Q019</span><span class="question-category">もしも・大喜利</span></div>
    <p class="question-copy">100万円もらえる代わりに一生Windowsしか使えなくなるとしたら？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="35" aria-label="質問34のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="35" aria-label="質問19のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-36" data-cat="S" data-num="35" data-uid="36">
-   <div class="question-top"><span class="question-number">Q035</span><span class="question-category">セキュリティ</span></div>
-   <p class="question-copy">無くなってほしい認証方法は？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="36" aria-label="質問35のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-9" data-cat="D" data-num="20" data-chapter="2" data-uid="9">
+   <div class="question-top"><span class="question-number">Q020</span><span class="question-category">開発・AI</span></div>
+   <p class="question-copy">よく使うAIエージェントは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="9" aria-label="質問20のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-37" data-cat="S" data-num="36" data-uid="37">
-   <div class="question-top"><span class="question-number">Q036</span><span class="question-category">セキュリティ</span></div>
-   <p class="question-copy">婚姻後に女性の苗字に合わせることが増えてきた現代社会において、秘密の質問に「母親の旧姓は？」がまだ使われていることに思うところはある？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="37" aria-label="質問36のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-38" data-cat="S" data-num="37" data-uid="38">
-   <div class="question-top"><span class="question-number">Q037</span><span class="question-category">セキュリティ</span></div>
-   <p class="question-copy">母親の旧姓は？</p>
-   <div class="question-bottom"><div class="question-markers"><span class="caution" title="回答の公開範囲・編集確認に注意">収録注意</span></div><button class="card-link" type="button" data-copy="38" aria-label="質問37のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-39" data-cat="S" data-num="38" data-uid="39">
-   <div class="question-top"><span class="question-number">Q038</span><span class="question-category">セキュリティ</span></div>
-   <p class="question-copy">セキュリティキャンプで思い出に残っていることは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="39" aria-label="質問38のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-40" data-cat="P" data-num="39" data-uid="40">
-   <div class="question-top"><span class="question-number">Q039</span><span class="question-category">プライベート</span></div>
-   <p class="question-copy">学生時代やり残したことは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="40" aria-label="質問39のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-41" data-cat="S" data-num="40" data-uid="41">
-   <div class="question-top"><span class="question-number">Q040</span><span class="question-category">セキュリティ</span></div>
-   <p class="question-copy">一番好きな大きめの素数は？</p>
-   <div class="question-bottom"><div class="question-markers"><span class="thread">RSA SERIES 1/4</span></div><button class="card-link" type="button" data-copy="41" aria-label="質問40のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-42" data-cat="S" data-num="41" data-uid="42">
-   <div class="question-top"><span class="question-number">Q041</span><span class="question-category">セキュリティ</span></div>
-   <p class="question-copy">2番目に好きな大きめの素数は？</p>
-   <div class="question-bottom"><div class="question-markers"><span class="thread">RSA SERIES 2/4</span></div><button class="card-link" type="button" data-copy="42" aria-label="質問41のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-43" data-cat="S" data-num="42" data-uid="43">
-   <div class="question-top"><span class="question-number">Q042</span><span class="question-category">セキュリティ</span></div>
-   <p class="question-copy">一番好きな大きめの素数と2番目に好きな大きめの素数の積Nは？</p>
-   <div class="question-bottom"><div class="question-markers"><span class="thread">RSA SERIES 3/4</span></div><button class="card-link" type="button" data-copy="43" aria-label="質問42のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-44" data-cat="S" data-num="43" data-uid="44">
-   <div class="question-top"><span class="question-number">Q043</span><span class="question-category">セキュリティ</span></div>
-   <p class="question-copy">貯金を100万で割って四捨五入し、65537乗してmod Nした値は？</p>
-   <div class="question-bottom"><div class="question-markers"><span class="thread">RSA SERIES 4/4</span><span class="caution" title="回答の公開範囲・編集確認に注意">収録注意</span></div><button class="card-link" type="button" data-copy="44" aria-label="質問43のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-45" data-cat="P" data-num="44" data-uid="45">
-   <div class="question-top"><span class="question-number">Q044</span><span class="question-category">プライベート</span></div>
-   <p class="question-copy">プログラマーでなかったら何をしていたと思う？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="45" aria-label="質問44のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-46" data-cat="S" data-num="45" data-uid="46">
-   <div class="question-top"><span class="question-number">Q045</span><span class="question-category">セキュリティ</span></div>
-   <p class="question-copy">印象に残っている脆弱性は？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="46" aria-label="質問45のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-47" data-cat="S" data-num="46" data-uid="47">
-   <div class="question-top"><span class="question-number">Q046</span><span class="question-category">セキュリティ</span></div>
-   <p class="question-copy">実はあまり理解できてない脆弱性は？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="47" aria-label="質問46のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-48" data-cat="D" data-num="47" data-uid="48">
-   <div class="question-top"><span class="question-number">Q047</span><span class="question-category">開発・AI</span></div>
-   <p class="question-copy">無くなったら一番困るWebサービスは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="48" aria-label="質問47のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-49" data-cat="S" data-num="48" data-uid="49">
-   <div class="question-top"><span class="question-number">Q048</span><span class="question-category">セキュリティ</span></div>
-   <p class="question-copy">好きなアプリケーション層の通信プロトコルは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="49" aria-label="質問48のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-50" data-cat="H" data-num="49" data-uid="50">
-   <div class="question-top"><span class="question-number">Q049</span><span class="question-category">相方・人間関係</span></div>
-   <p class="question-copy">いっせいとのコミュニケーションがIPを通していたとしたら、どのポートで行われていると思う？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="50" aria-label="質問49のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-51" data-cat="W" data-num="50" data-uid="51">
-   <div class="question-top"><span class="question-number">Q050</span><span class="question-category">もしも・大喜利</span></div>
-   <p class="question-copy">自分の人生をブランチに例えるとしたら、最新のコミットメッセージは何？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="51" aria-label="質問50のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-53" data-cat="W" data-num="51" data-uid="53">
-   <div class="question-top"><span class="question-number">Q051</span><span class="question-category">もしも・大喜利</span></div>
-   <p class="question-copy">人生で一度だけsudoが使えるとしたら何をする？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="53" aria-label="質問51のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-54" data-cat="D" data-num="52" data-uid="54">
-   <div class="question-top"><span class="question-number">Q052</span><span class="question-category">開発・AI</span></div>
-   <p class="question-copy">他人のコードを見て一番許せないことは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="54" aria-label="質問52のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-55" data-cat="P" data-num="53" data-uid="55">
-   <div class="question-top"><span class="question-number">Q053</span><span class="question-category">プライベート</span></div>
-   <p class="question-copy">自分のPCの中で他人に一番見られたくないものは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="55" aria-label="質問53のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-56" data-cat="Y" data-num="54" data-uid="56">
-   <div class="question-top"><span class="question-number">Q054</span><span class="question-category">YouTube・お笑い</span></div>
-   <p class="question-copy">もしYouTubeの登録者が明日100万人になったら何をする？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="56" aria-label="質問54のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-57" data-cat="P" data-num="55" data-uid="57">
-   <div class="question-top"><span class="question-number">Q055</span><span class="question-category">プライベート</span></div>
-   <p class="question-copy">年下か年上、付き合うとしたらどっち？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="57" aria-label="質問55のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-58" data-cat="P" data-num="56" data-uid="58">
-   <div class="question-top"><span class="question-number">Q056</span><span class="question-category">プライベート</span></div>
-   <p class="question-copy">普段使ってるMacのパスワードは？</p>
-   <div class="question-bottom"><div class="question-markers"><span class="caution" title="回答の公開範囲・編集確認に注意">収録注意</span></div><button class="card-link" type="button" data-copy="58" aria-label="質問56のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-59" data-cat="P" data-num="57" data-uid="59">
-   <div class="question-top"><span class="question-number">Q057</span><span class="question-category">プライベート</span></div>
-   <p class="question-copy">一番見られたくないAIのチャット履歴は？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="59" aria-label="質問57のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-60" data-cat="Y" data-num="58" data-uid="60">
-   <div class="question-top"><span class="question-number">Q058</span><span class="question-category">YouTube・お笑い</span></div>
-   <p class="question-copy">好きなインターネットミームは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="60" aria-label="質問58のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-61" data-cat="P" data-num="59" data-uid="61">
-   <div class="question-top"><span class="question-number">Q059</span><span class="question-category">プライベート</span></div>
-   <p class="question-copy">好きなエナドリは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="61" aria-label="質問59のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-62" data-cat="P" data-num="60" data-uid="62">
-   <div class="question-top"><span class="question-number">Q060</span><span class="question-category">プライベート</span></div>
-   <p class="question-copy">エナドリはいつ飲む？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="62" aria-label="質問60のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-63" data-cat="D" data-num="61" data-uid="63">
-   <div class="question-top"><span class="question-number">Q061</span><span class="question-category">開発・AI</span></div>
-   <p class="question-copy">新しく学びたいことある？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="63" aria-label="質問61のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-64" data-cat="D" data-num="62" data-uid="64">
-   <div class="question-top"><span class="question-number">Q062</span><span class="question-category">開発・AI</span></div>
-   <p class="question-copy">一番尊敬するエンジニアは誰？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="64" aria-label="質問62のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-65" data-cat="D" data-num="63" data-uid="65">
-   <div class="question-top"><span class="question-number">Q063</span><span class="question-category">開発・AI</span></div>
-   <p class="question-copy">エンジニアとして大切にしていることは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="65" aria-label="質問63のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-66" data-cat="P" data-num="64" data-uid="66">
-   <div class="question-top"><span class="question-number">Q064</span><span class="question-category">プライベート</span></div>
-   <p class="question-copy">最近失敗したことは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="66" aria-label="質問64のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-67" data-cat="D" data-num="65" data-uid="67">
-   <div class="question-top"><span class="question-number">Q065</span><span class="question-category">開発・AI</span></div>
-   <p class="question-copy">エンジニアとしてのライフハックを教えて</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="67" aria-label="質問65のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-68" data-cat="D" data-num="66" data-uid="68">
-   <div class="question-top"><span class="question-number">Q066</span><span class="question-category">開発・AI</span></div>
-   <p class="question-copy">過去に戻ってプログラミング言語やプロトコルの仕様を書き換えられるとしたら、何を直す？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="68" aria-label="質問66のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-69" data-cat="W" data-num="67" data-uid="69">
-   <div class="question-top"><span class="question-number">Q067</span><span class="question-category">もしも・大喜利</span></div>
+<article class="question-card" id="q-69" data-cat="W" data-num="21" data-chapter="2" data-uid="69">
+   <div class="question-top"><span class="question-number">Q021</span><span class="question-category">もしも・大喜利</span></div>
    <p class="question-copy">無人島にLLMエージェントを持っていけるとしたら、どのモデルにする？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="69" aria-label="質問67のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="69" aria-label="質問21のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-70" data-cat="W" data-num="68" data-uid="70">
-   <div class="question-top"><span class="question-number">Q068</span><span class="question-category">もしも・大喜利</span></div>
+<article class="question-card" id="q-70" data-cat="W" data-num="22" data-chapter="2" data-uid="70">
+   <div class="question-top"><span class="question-number">Q022</span><span class="question-category">もしも・大喜利</span></div>
    <p class="question-copy">トランプはSIと読んで欲しがっているけど、AIって呼び続ける？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="70" aria-label="質問68のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="70" aria-label="質問22のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-71" data-cat="P" data-num="69" data-uid="71">
-   <div class="question-top"><span class="question-number">Q069</span><span class="question-category">プライベート</span></div>
-   <p class="question-copy">今使っているGoogleアカウント、いくらなら他人に受け渡せる？</p>
-   <div class="question-bottom"><div class="question-markers"><span class="caution" title="回答の公開範囲・編集確認に注意">収録注意</span></div><button class="card-link" type="button" data-copy="71" aria-label="質問69のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-83" data-cat="D" data-num="23" data-chapter="2" data-uid="83">
+   <div class="question-top"><span class="question-number">Q023</span><span class="question-category">開発・AI</span></div>
+   <p class="question-copy">ユーザーのID、何を使って表現する？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="83" aria-label="質問23のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-72" data-cat="D" data-num="70" data-uid="72">
-   <div class="question-top"><span class="question-number">Q070</span><span class="question-category">開発・AI</span></div>
-   <p class="question-copy">最近驚いた技術は？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="72" aria-label="質問70のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-48" data-cat="D" data-num="24" data-chapter="2" data-uid="48">
+   <div class="question-top"><span class="question-number">Q024</span><span class="question-category">開発・AI</span></div>
+   <p class="question-copy">無くなったら一番困るWebサービスは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="48" aria-label="質問24のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-73" data-cat="S" data-num="71" data-uid="73">
-   <div class="question-top"><span class="question-number">Q071</span><span class="question-category">セキュリティ</span></div>
-   <p class="question-copy">必殺技みたいな脆弱性といえば？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="73" aria-label="質問71のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-54" data-cat="D" data-num="25" data-chapter="2" data-uid="54">
+   <div class="question-top"><span class="question-number">Q025</span><span class="question-category">開発・AI</span></div>
+   <p class="question-copy">他人のコードを見て一番許せないことは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="54" aria-label="質問25のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-74" data-cat="W" data-num="72" data-uid="74">
-   <div class="question-top"><span class="question-number">Q072</span><span class="question-category">もしも・大喜利</span></div>
+<article class="question-card" id="q-22" data-cat="D" data-num="26" data-chapter="2" data-uid="22">
+   <div class="question-top"><span class="question-number">Q026</span><span class="question-category">開発・AI</span></div>
+   <p class="question-copy">今までで一番ひどかったバグは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="22" aria-label="質問26のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-74" data-cat="W" data-num="27" data-chapter="2" data-uid="74">
+   <div class="question-top"><span class="question-number">Q027</span><span class="question-category">もしも・大喜利</span></div>
    <p class="question-copy">「ストレスが溜まってオーバーフローしそうだよ！」と言う場合、オーバーフローしそうなのはスタック？ヒープ？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="74" aria-label="質問72のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="74" aria-label="質問27のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-75" data-cat="W" data-num="73" data-uid="75">
-   <div class="question-top"><span class="question-number">Q073</span><span class="question-category">もしも・大喜利</span></div>
-   <p class="question-copy">なんでも無検閲化できるとしたら、エッチな用途で使う？LLMに使う？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="75" aria-label="質問73のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-95" data-cat="D" data-num="28" data-chapter="2" data-uid="95">
+   <div class="question-top"><span class="question-number">Q028</span><span class="question-category">開発・AI</span></div>
+   <p class="question-copy">人生で一番血の気が引いた本番障害は？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="95" aria-label="質問28のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-76" data-cat="D" data-num="74" data-uid="76">
-   <div class="question-top"><span class="question-number">Q074</span><span class="question-category">開発・AI</span></div>
+<article class="question-card" id="q-66" data-cat="P" data-num="29" data-chapter="2" data-uid="66">
+   <div class="question-top"><span class="question-number">Q029</span><span class="question-category">プライベート</span></div>
+   <p class="question-copy">最近失敗したことは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="66" aria-label="質問29のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-67" data-cat="D" data-num="30" data-chapter="2" data-uid="67">
+   <div class="question-top"><span class="question-number">Q030</span><span class="question-category">開発・AI</span></div>
+   <p class="question-copy">エンジニアとしてのライフハックを教えて</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="67" aria-label="質問30のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-65" data-cat="D" data-num="31" data-chapter="2" data-uid="65">
+   <div class="question-top"><span class="question-number">Q031</span><span class="question-category">開発・AI</span></div>
+   <p class="question-copy">エンジニアとして大切にしていることは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="65" aria-label="質問31のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-87" data-cat="D" data-num="32" data-chapter="2" data-uid="87">
+   <div class="question-top"><span class="question-number">Q032</span><span class="question-category">開発・AI</span></div>
+   <p class="question-copy">エンジニアとして言われて嬉しいことは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="87" aria-label="質問32のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-64" data-cat="D" data-num="33" data-chapter="2" data-uid="64">
+   <div class="question-top"><span class="question-number">Q033</span><span class="question-category">開発・AI</span></div>
+   <p class="question-copy">一番尊敬するエンジニアは誰？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="64" aria-label="質問33のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-91" data-cat="D" data-num="34" data-chapter="2" data-uid="91">
+   <div class="question-top"><span class="question-number">Q034</span><span class="question-category">開発・AI</span></div>
+   <p class="question-copy">この知識なら誰にも負けないってもの、ある？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="91" aria-label="質問34のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-63" data-cat="D" data-num="35" data-chapter="2" data-uid="63">
+   <div class="question-top"><span class="question-number">Q035</span><span class="question-category">開発・AI</span></div>
+   <p class="question-copy">新しく学びたいことある？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="63" aria-label="質問35のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-72" data-cat="D" data-num="36" data-chapter="2" data-uid="72">
+   <div class="question-top"><span class="question-number">Q036</span><span class="question-category">開発・AI</span></div>
+   <p class="question-copy">最近驚いた技術は？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="72" aria-label="質問36のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-51" data-cat="W" data-num="37" data-chapter="2" data-uid="51">
+   <div class="question-top"><span class="question-number">Q037</span><span class="question-category">もしも・大喜利</span></div>
+   <p class="question-copy">自分の人生をブランチに例えるとしたら、最新のコミットメッセージは何？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="51" aria-label="質問37のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+
+          <div class="chapter-divider" id="chapter-3" data-chapter="3"><div class="chapter-title"><span class="chapter-index">03</span><div><h3>セキュリティの沼</h3><p>専門的な話と、ところどころ意地悪な質問。</p></div></div><span class="chapter-range">Q038–Q058</span></div>
+<article class="question-card" id="q-46" data-cat="S" data-num="38" data-chapter="3" data-uid="46">
+   <div class="question-top"><span class="question-number">Q038</span><span class="question-category">セキュリティ</span></div>
+   <p class="question-copy">印象に残っている脆弱性は？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="46" aria-label="質問38のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-47" data-cat="S" data-num="39" data-chapter="3" data-uid="47">
+   <div class="question-top"><span class="question-number">Q039</span><span class="question-category">セキュリティ</span></div>
+   <p class="question-copy">実はあまり理解できてない脆弱性は？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="47" aria-label="質問39のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-18" data-cat="S" data-num="40" data-chapter="3" data-uid="18">
+   <div class="question-top"><span class="question-number">Q040</span><span class="question-category">セキュリティ</span></div>
+   <p class="question-copy">一番嫌いな脆弱性の種類は？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="18" aria-label="質問40のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-73" data-cat="S" data-num="41" data-chapter="3" data-uid="73">
+   <div class="question-top"><span class="question-number">Q041</span><span class="question-category">セキュリティ</span></div>
+   <p class="question-copy">必殺技みたいな脆弱性といえば？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="73" aria-label="質問41のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-23" data-cat="W" data-num="42" data-chapter="3" data-uid="23">
+   <div class="question-top"><span class="question-number">Q042</span><span class="question-category">もしも・大喜利</span></div>
+   <p class="question-copy">自分の人生にCVSSを付けるなら何点？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="23" aria-label="質問42のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-20" data-cat="S" data-num="43" data-chapter="3" data-uid="20">
+   <div class="question-top"><span class="question-number">Q043</span><span class="question-category">セキュリティ</span></div>
+   <p class="question-copy">一番好きなHTTPステータスコードは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="20" aria-label="質問43のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-49" data-cat="S" data-num="44" data-chapter="3" data-uid="49">
+   <div class="question-top"><span class="question-number">Q044</span><span class="question-category">セキュリティ</span></div>
+   <p class="question-copy">好きなアプリケーション層の通信プロトコルは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="49" aria-label="質問44のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-8" data-cat="S" data-num="45" data-chapter="3" data-uid="8">
+   <div class="question-top"><span class="question-number">Q045</span><span class="question-category">セキュリティ</span></div>
+   <p class="question-copy">好きな現代暗号は？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="8" aria-label="質問45のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-82" data-cat="W" data-num="46" data-chapter="3" data-uid="82">
+   <div class="question-top"><span class="question-number">Q046</span><span class="question-category">もしも・大喜利</span></div>
+   <p class="question-copy">iPhone 6000で導入された新しいセキュリティ機構とは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="82" aria-label="質問46のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-84" data-cat="S" data-num="47" data-chapter="3" data-uid="84">
+   <div class="question-top"><span class="question-number">Q047</span><span class="question-category">セキュリティ</span></div>
+   <p class="question-copy">パスキーってなんで安全なの？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="84" aria-label="質問47のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-36" data-cat="S" data-num="48" data-chapter="3" data-uid="36">
+   <div class="question-top"><span class="question-number">Q048</span><span class="question-category">セキュリティ</span></div>
+   <p class="question-copy">無くなってほしい認証方法は？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="36" aria-label="質問48のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-19" data-cat="S" data-num="49" data-chapter="3" data-uid="19">
+   <div class="question-top"><span class="question-number">Q049</span><span class="question-category">セキュリティ</span></div>
+   <p class="question-copy">自分のパスワード管理方法は？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="19" aria-label="質問49のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-37" data-cat="S" data-num="50" data-chapter="3" data-uid="37">
+   <div class="question-top"><span class="question-number">Q050</span><span class="question-category">セキュリティ</span></div>
+   <p class="question-copy">婚姻後に女性の苗字に合わせることが増えてきた現代社会において、秘密の質問に「母親の旧姓は？」がまだ使われていることに思うところはある？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="37" aria-label="質問50のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-38" data-cat="S" data-num="51" data-chapter="3" data-uid="38">
+   <div class="question-top"><span class="question-number">Q051</span><span class="question-category">セキュリティ</span></div>
+   <p class="question-copy">母親の旧姓は？</p>
+   <div class="question-bottom"><div class="question-markers"><span class="caution" title="回答の公開範囲・編集確認に注意">収録注意</span></div><button class="card-link" type="button" data-copy="38" aria-label="質問51のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-34" data-cat="S" data-num="52" data-chapter="3" data-uid="34">
+   <div class="question-top"><span class="question-number">Q052</span><span class="question-category">セキュリティ</span></div>
+   <p class="question-copy">人類に強制適用したいセキュリティポリシーは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="34" aria-label="質問52のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-96" data-cat="S" data-num="53" data-chapter="3" data-uid="96">
+   <div class="question-top"><span class="question-number">Q053</span><span class="question-category">セキュリティ</span></div>
+   <p class="question-copy">セキュリティに詳しいはずなのに、プライベートで騙されかけた経験は？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="96" aria-label="質問53のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-89" data-cat="S" data-num="54" data-chapter="3" data-uid="89">
+   <div class="question-top"><span class="question-number">Q054</span><span class="question-category">セキュリティ</span></div>
+   <p class="question-copy">印象に残っているセキュリティイベントは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="89" aria-label="質問54のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-90" data-cat="W" data-num="55" data-chapter="3" data-uid="90">
+   <div class="question-top"><span class="question-number">Q055</span><span class="question-category">もしも・大喜利</span></div>
+   <p class="question-copy">自分が絶対に加害者（漏洩元）にならない世界線と、自分が預けた個人情報が絶対に漏洩しない世界線、どっちがいい？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="90" aria-label="質問55のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-76" data-cat="D" data-num="56" data-chapter="3" data-uid="76">
+   <div class="question-top"><span class="question-number">Q056</span><span class="question-category">開発・AI</span></div>
    <p class="question-copy">一番過大評価されていると思う技術は？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="76" aria-label="質問74のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="76" aria-label="質問56のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-77" data-cat="D" data-num="75" data-uid="77">
-   <div class="question-top"><span class="question-number">Q075</span><span class="question-category">開発・AI</span></div>
+<article class="question-card" id="q-77" data-cat="D" data-num="57" data-chapter="3" data-uid="77">
+   <div class="question-top"><span class="question-number">Q057</span><span class="question-category">開発・AI</span></div>
    <p class="question-copy">生成AIに絶対に任せたくない作業は？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="77" aria-label="質問75のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="77" aria-label="質問57のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-78" data-cat="H" data-num="76" data-uid="78">
-   <div class="question-top"><span class="question-number">Q076</span><span class="question-category">相方・人間関係</span></div>
+<article class="question-card" id="q-68" data-cat="D" data-num="58" data-chapter="3" data-uid="68">
+   <div class="question-top"><span class="question-number">Q058</span><span class="question-category">開発・AI</span></div>
+   <p class="question-copy">過去に戻ってプログラミング言語やプロトコルの仕様を書き換えられるとしたら、何を直す？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="68" aria-label="質問58のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+
+          <div class="chapter-divider" id="chapter-4" data-chapter="4"><div class="chapter-title"><span class="chapter-index">04</span><div><h3>YouTubeとお笑い</h3><p>動画の裏側から、芸人としての本音を聞く。</p></div></div><span class="chapter-range">Q059–Q067</span></div>
+<article class="question-card" id="q-16" data-cat="Y" data-num="59" data-chapter="4" data-uid="16">
+   <div class="question-top"><span class="question-number">Q059</span><span class="question-category">YouTube・お笑い</span></div>
+   <p class="question-copy">過小評価されていると思う自分の動画は？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="16" aria-label="質問59のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-93" data-cat="Y" data-num="60" data-chapter="4" data-uid="93">
+   <div class="question-top"><span class="question-number">Q060</span><span class="question-category">YouTube・お笑い</span></div>
+   <p class="question-copy">これまでに公開した動画やネタの中で、一番スベった瞬間は？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="93" aria-label="質問60のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-25" data-cat="Y" data-num="61" data-chapter="4" data-uid="25">
+   <div class="question-top"><span class="question-number">Q061</span><span class="question-category">YouTube・お笑い</span></div>
+   <p class="question-copy">コメントで一番嬉しかった言葉は？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="25" aria-label="質問61のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-26" data-cat="Y" data-num="62" data-chapter="4" data-uid="26">
+   <div class="question-top"><span class="question-number">Q062</span><span class="question-category">YouTube・お笑い</span></div>
+   <p class="question-copy">コメントで一番傷ついた言葉は？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="26" aria-label="質問62のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-86" data-cat="Y" data-num="63" data-chapter="4" data-uid="86">
+   <div class="question-top"><span class="question-number">Q063</span><span class="question-category">YouTube・お笑い</span></div>
+   <p class="question-copy">芸人として言われて嬉しいことは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="86" aria-label="質問63のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-27" data-cat="Y" data-num="64" data-chapter="4" data-uid="27">
+   <div class="question-top"><span class="question-number">Q064</span><span class="question-category">YouTube・お笑い</span></div>
+   <p class="question-copy">コラボしてみたいYouTuberは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="27" aria-label="質問64のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-56" data-cat="Y" data-num="65" data-chapter="4" data-uid="56">
+   <div class="question-top"><span class="question-number">Q065</span><span class="question-category">YouTube・お笑い</span></div>
+   <p class="question-copy">もしYouTubeの登録者が明日100万人になったら何をする？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="56" aria-label="質問65のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-60" data-cat="Y" data-num="66" data-chapter="4" data-uid="60">
+   <div class="question-top"><span class="question-number">Q066</span><span class="question-category">YouTube・お笑い</span></div>
+   <p class="question-copy">好きなインターネットミームは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="60" aria-label="質問66のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-97" data-cat="Y" data-num="67" data-chapter="4" data-uid="97">
+   <div class="question-top"><span class="question-number">Q067</span><span class="question-category">YouTube・お笑い</span></div>
+   <p class="question-copy">動画を見てくれたりコメントをくれたりする視聴者・ファンへの呼び方をつけてください</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="97" aria-label="質問67のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+
+          <div class="chapter-divider" id="chapter-5" data-chapter="5"><div class="chapter-title"><span class="chapter-index">05</span><div><h3>相方・いっせい</h3><p>コンビの歴史、好きなところ、ちょっと困るところ。</p></div></div><span class="chapter-range">Q068–Q072</span></div>
+<article class="question-card" id="q-92" data-cat="H" data-num="68" data-chapter="5" data-uid="92">
+   <div class="question-top"><span class="question-number">Q068</span><span class="question-category">相方・人間関係</span></div>
+   <p class="question-copy">いっせいとの一番古い記憶は？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="92" aria-label="質問68のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-14" data-cat="H" data-num="69" data-chapter="5" data-uid="14">
+   <div class="question-top"><span class="question-number">Q069</span><span class="question-category">相方・人間関係</span></div>
+   <p class="question-copy">いっせい（相方）の好きなところは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="14" aria-label="質問69のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-100" data-cat="H" data-num="70" data-chapter="5" data-uid="100">
+   <div class="question-top"><span class="question-number">Q070</span><span class="question-category">相方・人間関係</span></div>
+   <p class="question-copy">いっせいのここだけは直して欲しいところは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="100" aria-label="質問70のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-50" data-cat="H" data-num="71" data-chapter="5" data-uid="50">
+   <div class="question-top"><span class="question-number">Q071</span><span class="question-category">相方・人間関係</span></div>
+   <p class="question-copy">いっせいとのコミュニケーションがIPを通していたとしたら、どのポートで行われていると思う？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="50" aria-label="質問71のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-78" data-cat="H" data-num="72" data-chapter="5" data-uid="78">
+   <div class="question-top"><span class="question-number">Q072</span><span class="question-category">相方・人間関係</span></div>
    <p class="question-copy">いっせいのパスワードを推測するとしたら、最初に何を試す？</p>
-   <div class="question-bottom"><div class="question-markers"><span class="caution" title="回答の公開範囲・編集確認に注意">収録注意</span></div><button class="card-link" type="button" data-copy="78" aria-label="質問76のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+   <div class="question-bottom"><div class="question-markers"><span class="caution" title="回答の公開範囲・編集確認に注意">収録注意</span></div><button class="card-link" type="button" data-copy="78" aria-label="質問72のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-79" data-cat="P" data-num="77" data-uid="79">
+
+          <div class="chapter-divider" id="chapter-6" data-chapter="6"><div class="chapter-title"><span class="chapter-index">06</span><div><h3>プライベートとピー音案件</h3><p>身近な話から少しずつ踏み込み、最後は暗号の連続質問に。</p></div></div><span class="chapter-range">Q073–Q091</span></div>
+<article class="question-card" id="q-61" data-cat="P" data-num="73" data-chapter="6" data-uid="61">
+   <div class="question-top"><span class="question-number">Q073</span><span class="question-category">プライベート</span></div>
+   <p class="question-copy">好きなエナドリは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="61" aria-label="質問73のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-62" data-cat="P" data-num="74" data-chapter="6" data-uid="62">
+   <div class="question-top"><span class="question-number">Q074</span><span class="question-category">プライベート</span></div>
+   <p class="question-copy">エナドリはいつ飲む？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="62" aria-label="質問74のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-57" data-cat="P" data-num="75" data-chapter="6" data-uid="57">
+   <div class="question-top"><span class="question-number">Q075</span><span class="question-category">プライベート</span></div>
+   <p class="question-copy">年下か年上、付き合うとしたらどっち？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="57" aria-label="質問75のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-28" data-cat="P" data-num="76" data-chapter="6" data-uid="28">
+   <div class="question-top"><span class="question-number">Q076</span><span class="question-category">プライベート</span></div>
+   <p class="question-copy">好きな異性のタイプは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="28" aria-label="質問76のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-99" data-cat="P" data-num="77" data-chapter="6" data-uid="99">
    <div class="question-top"><span class="question-number">Q077</span><span class="question-category">プライベート</span></div>
-   <p class="question-copy">人生で一番無駄だったと思う時間は？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="79" aria-label="質問77のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+   <p class="question-copy">結婚願望はありますか？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="99" aria-label="質問77のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-80" data-cat="H" data-num="78" data-uid="80">
+<article class="question-card" id="q-80" data-cat="H" data-num="78" data-chapter="6" data-uid="80">
    <div class="question-top"><span class="question-number">Q078</span><span class="question-category">相方・人間関係</span></div>
    <p class="question-copy">思いを馳せている異性が作ったPull Request、思わずどうしてしまう？</p>
    <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="80" aria-label="質問78のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-81" data-cat="H" data-num="79" data-uid="81">
+<article class="question-card" id="q-81" data-cat="H" data-num="79" data-chapter="6" data-uid="81">
    <div class="question-top"><span class="question-number">Q079</span><span class="question-category">相方・人間関係</span></div>
    <p class="question-copy">異性がこんな開発環境使ってたらドキッとしてしまう、何？</p>
    <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="81" aria-label="質問79のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-82" data-cat="W" data-num="80" data-uid="82">
-   <div class="question-top"><span class="question-number">Q080</span><span class="question-category">もしも・大喜利</span></div>
-   <p class="question-copy">iPhone 6000で導入された新しいセキュリティ機構とは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="82" aria-label="質問80のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-83" data-cat="D" data-num="81" data-uid="83">
-   <div class="question-top"><span class="question-number">Q081</span><span class="question-category">開発・AI</span></div>
-   <p class="question-copy">ユーザーのID、何を使って表現する？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="83" aria-label="質問81のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-84" data-cat="S" data-num="82" data-uid="84">
-   <div class="question-top"><span class="question-number">Q082</span><span class="question-category">セキュリティ</span></div>
-   <p class="question-copy">パスキーってなんで安全なの？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="84" aria-label="質問82のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-85" data-cat="Y" data-num="83" data-uid="85">
-   <div class="question-top"><span class="question-number">Q083</span><span class="question-category">YouTube・お笑い</span></div>
-   <p class="question-copy">好きなアニメは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="85" aria-label="質問83のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-86" data-cat="Y" data-num="84" data-uid="86">
-   <div class="question-top"><span class="question-number">Q084</span><span class="question-category">YouTube・お笑い</span></div>
-   <p class="question-copy">芸人として言われて嬉しいことは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="86" aria-label="質問84のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-87" data-cat="D" data-num="85" data-uid="87">
-   <div class="question-top"><span class="question-number">Q085</span><span class="question-category">開発・AI</span></div>
-   <p class="question-copy">エンジニアとして言われて嬉しいことは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="87" aria-label="質問85のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
- </article>
-<article class="question-card" id="q-88" data-cat="H" data-num="86" data-uid="88">
-   <div class="question-top"><span class="question-number">Q086</span><span class="question-category">相方・人間関係</span></div>
+<article class="question-card" id="q-88" data-cat="H" data-num="80" data-chapter="6" data-uid="88">
+   <div class="question-top"><span class="question-number">Q080</span><span class="question-category">相方・人間関係</span></div>
    <p class="question-copy">最近会えて嬉しかった人は？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="88" aria-label="質問86のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="88" aria-label="質問80のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-89" data-cat="S" data-num="87" data-uid="89">
-   <div class="question-top"><span class="question-number">Q087</span><span class="question-category">セキュリティ</span></div>
-   <p class="question-copy">印象に残っているセキュリティイベントは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="89" aria-label="質問87のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-29" data-cat="P" data-num="81" data-chapter="6" data-uid="29">
+   <div class="question-top"><span class="question-number">Q081</span><span class="question-category">プライベート</span></div>
+   <p class="question-copy">人生で一番恥ずかしかった出来事は？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="29" aria-label="質問81のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-90" data-cat="W" data-num="88" data-uid="90">
-   <div class="question-top"><span class="question-number">Q088</span><span class="question-category">もしも・大喜利</span></div>
-   <p class="question-copy">自分が絶対に加害者（漏洩元）にならない世界線と、自分が預けた個人情報が絶対に漏洩しない世界線、どっちがいい？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="90" aria-label="質問88のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-79" data-cat="P" data-num="82" data-chapter="6" data-uid="79">
+   <div class="question-top"><span class="question-number">Q082</span><span class="question-category">プライベート</span></div>
+   <p class="question-copy">人生で一番無駄だったと思う時間は？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="79" aria-label="質問82のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-91" data-cat="D" data-num="89" data-uid="91">
-   <div class="question-top"><span class="question-number">Q089</span><span class="question-category">開発・AI</span></div>
-   <p class="question-copy">この知識なら誰にも負けないってもの、ある？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="91" aria-label="質問89のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-55" data-cat="P" data-num="83" data-chapter="6" data-uid="55">
+   <div class="question-top"><span class="question-number">Q083</span><span class="question-category">プライベート</span></div>
+   <p class="question-copy">自分のPCの中で他人に一番見られたくないものは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="55" aria-label="質問83のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-92" data-cat="H" data-num="90" data-uid="92">
-   <div class="question-top"><span class="question-number">Q090</span><span class="question-category">相方・人間関係</span></div>
-   <p class="question-copy">いっせいとの一番古い記憶は？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="92" aria-label="質問90のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-59" data-cat="P" data-num="84" data-chapter="6" data-uid="59">
+   <div class="question-top"><span class="question-number">Q084</span><span class="question-category">プライベート</span></div>
+   <p class="question-copy">一番見られたくないAIのチャット履歴は？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="59" aria-label="質問84のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-93" data-cat="Y" data-num="91" data-uid="93">
-   <div class="question-top"><span class="question-number">Q091</span><span class="question-category">YouTube・お笑い</span></div>
-   <p class="question-copy">これまでに公開した動画やネタの中で、一番スベった瞬間は？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="93" aria-label="質問91のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-75" data-cat="W" data-num="85" data-chapter="6" data-uid="75">
+   <div class="question-top"><span class="question-number">Q085</span><span class="question-category">もしも・大喜利</span></div>
+   <p class="question-copy">なんでも無検閲化できるとしたら、エッチな用途で使う？LLMに使う？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="75" aria-label="質問85のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-94" data-cat="D" data-num="92" data-uid="94">
-   <div class="question-top"><span class="question-number">Q092</span><span class="question-category">開発・AI</span></div>
-   <p class="question-copy">プログラミングをはじめたキッカケ</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="94" aria-label="質問92のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-58" data-cat="P" data-num="86" data-chapter="6" data-uid="58">
+   <div class="question-top"><span class="question-number">Q086</span><span class="question-category">プライベート</span></div>
+   <p class="question-copy">普段使ってるMacのパスワードは？</p>
+   <div class="question-bottom"><div class="question-markers"><span class="caution" title="回答の公開範囲・編集確認に注意">収録注意</span></div><button class="card-link" type="button" data-copy="58" aria-label="質問86のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-95" data-cat="D" data-num="93" data-uid="95">
-   <div class="question-top"><span class="question-number">Q093</span><span class="question-category">開発・AI</span></div>
-   <p class="question-copy">人生で一番血の気が引いた本番障害は？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="95" aria-label="質問93のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-71" data-cat="P" data-num="87" data-chapter="6" data-uid="71">
+   <div class="question-top"><span class="question-number">Q087</span><span class="question-category">プライベート</span></div>
+   <p class="question-copy">今使っているGoogleアカウント、いくらなら他人に受け渡せる？</p>
+   <div class="question-bottom"><div class="question-markers"><span class="caution" title="回答の公開範囲・編集確認に注意">収録注意</span></div><button class="card-link" type="button" data-copy="71" aria-label="質問87のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-96" data-cat="S" data-num="94" data-uid="96">
-   <div class="question-top"><span class="question-number">Q094</span><span class="question-category">セキュリティ</span></div>
-   <p class="question-copy">セキュリティに詳しいはずなのに、プライベートで騙されかけた経験は？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="96" aria-label="質問94のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-41" data-cat="S" data-num="88" data-chapter="6" data-uid="41">
+   <div class="question-top"><span class="question-number">Q088</span><span class="question-category">セキュリティ</span></div>
+   <p class="question-copy">一番好きな大きめの素数は？</p>
+   <div class="question-bottom"><div class="question-markers"><span class="thread">RSA SERIES 1/4</span></div><button class="card-link" type="button" data-copy="41" aria-label="質問88のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-97" data-cat="Y" data-num="95" data-uid="97">
-   <div class="question-top"><span class="question-number">Q095</span><span class="question-category">YouTube・お笑い</span></div>
-   <p class="question-copy">動画を見てくれたりコメントをくれたりする視聴者・ファンへの呼び方をつけてください</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="97" aria-label="質問95のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-42" data-cat="S" data-num="89" data-chapter="6" data-uid="42">
+   <div class="question-top"><span class="question-number">Q089</span><span class="question-category">セキュリティ</span></div>
+   <p class="question-copy">2番目に好きな大きめの素数は？</p>
+   <div class="question-bottom"><div class="question-markers"><span class="thread">RSA SERIES 2/4</span></div><button class="card-link" type="button" data-copy="42" aria-label="質問89のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-98" data-cat="Y" data-num="96" data-uid="98">
-   <div class="question-top"><span class="question-number">Q096</span><span class="question-category">YouTube・お笑い</span></div>
-   <p class="question-copy">「セキュリティ芸人アスースン」として、最終的に一番叶えたいゴールは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="98" aria-label="質問96のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-43" data-cat="S" data-num="90" data-chapter="6" data-uid="43">
+   <div class="question-top"><span class="question-number">Q090</span><span class="question-category">セキュリティ</span></div>
+   <p class="question-copy">一番好きな大きめの素数と2番目に好きな大きめの素数の積Nは？</p>
+   <div class="question-bottom"><div class="question-markers"><span class="thread">RSA SERIES 3/4</span></div><button class="card-link" type="button" data-copy="43" aria-label="質問90のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-99" data-cat="P" data-num="97" data-uid="99">
-   <div class="question-top"><span class="question-number">Q097</span><span class="question-category">プライベート</span></div>
-   <p class="question-copy">結婚願望はありますか？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="99" aria-label="質問97のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-44" data-cat="S" data-num="91" data-chapter="6" data-uid="44">
+   <div class="question-top"><span class="question-number">Q091</span><span class="question-category">セキュリティ</span></div>
+   <p class="question-copy">貯金を100万で割って四捨五入し、65537乗してmod Nした値は？</p>
+   <div class="question-bottom"><div class="question-markers"><span class="thread">RSA SERIES 4/4</span><span class="caution" title="回答の公開範囲・編集確認に注意">収録注意</span></div><button class="card-link" type="button" data-copy="44" aria-label="質問91のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-<article class="question-card" id="q-100" data-cat="H" data-num="98" data-uid="100">
-   <div class="question-top"><span class="question-number">Q098</span><span class="question-category">相方・人間関係</span></div>
-   <p class="question-copy">いっせいのここだけは直して欲しいところは？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="100" aria-label="質問98のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+
+          <div class="chapter-divider" id="chapter-7" data-chapter="7"><div class="chapter-title"><span class="chapter-index">07</span><div><h3>もしもの話、そして未来</h3><p>大喜利で畳みかけたあと、夢と視聴者へのメッセージで締める。</p></div></div><span class="chapter-range">Q092–Q100</span></div>
+<article class="question-card" id="q-32" data-cat="W" data-num="92" data-chapter="7" data-uid="32">
+   <div class="question-top"><span class="question-number">Q092</span><span class="question-category">もしも・大喜利</span></div>
+   <p class="question-copy">もし自分がマルウェアだったら、どんな挙動をする？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="32" aria-label="質問92のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-        <article class="question-card" id="q-101" data-cat="Y" data-num="99" data-uid="101">
+<article class="question-card" id="q-53" data-cat="W" data-num="93" data-chapter="7" data-uid="53">
+   <div class="question-top"><span class="question-number">Q093</span><span class="question-category">もしも・大喜利</span></div>
+   <p class="question-copy">人生で一度だけsudoが使えるとしたら何をする？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="53" aria-label="質問93のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-33" data-cat="W" data-num="94" data-chapter="7" data-uid="33">
+   <div class="question-top"><span class="question-number">Q094</span><span class="question-category">もしも・大喜利</span></div>
+   <p class="question-copy">もし神様に一つだけIssueを立てられるなら？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="33" aria-label="質問94のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-31" data-cat="W" data-num="95" data-chapter="7" data-uid="31">
+   <div class="question-top"><span class="question-number">Q095</span><span class="question-category">もしも・大喜利</span></div>
+   <p class="question-copy">明日世界が終わるなら何をする？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="31" aria-label="質問95のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-30" data-cat="P" data-num="96" data-chapter="7" data-uid="30">
+   <div class="question-top"><span class="question-number">Q096</span><span class="question-category">プライベート</span></div>
+   <p class="question-copy">10年後、何をしていたい？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="30" aria-label="質問96のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-13" data-cat="D" data-num="97" data-chapter="7" data-uid="13">
+   <div class="question-top"><span class="question-number">Q097</span><span class="question-category">開発・AI</span></div>
+   <p class="question-copy">なんでもいいからプロジェクトに参加できるとしたら何に参加したい？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="13" aria-label="質問97のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-7" data-cat="D" data-num="98" data-chapter="7" data-uid="7">
+   <div class="question-top"><span class="question-number">Q098</span><span class="question-category">開発・AI</span></div>
+   <p class="question-copy">エンジニアを目指す中高生・学生に一言</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="7" aria-label="質問98のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+ </article>
+<article class="question-card" id="q-98" data-cat="Y" data-num="99" data-chapter="7" data-uid="98">
    <div class="question-top"><span class="question-number">Q099</span><span class="question-category">YouTube・お笑い</span></div>
-   <p class="question-copy">いつも見てくれている視聴者に一言</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="101" aria-label="質問99のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+   <p class="question-copy">「セキュリティ芸人アスースン」として、最終的に一番叶えたいゴールは？</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="98" aria-label="質問99のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
-        <article class="question-card" id="q-102" data-cat="P" data-num="100" data-uid="102">
-   <div class="question-top"><span class="question-number">Q100</span><span class="question-category">プライベート</span></div>
-   <p class="question-copy">好きだった大学の授業は？</p>
-   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="102" aria-label="質問100のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
+<article class="question-card" id="q-101" data-cat="Y" data-num="100" data-chapter="7" data-uid="101">
+   <div class="question-top"><span class="question-number">Q100</span><span class="question-category">YouTube・お笑い</span></div>
+   <p class="question-copy">いつも見てくれている視聴者に一言</p>
+   <div class="question-bottom"><div class="question-markers"></div><button class="card-link" type="button" data-copy="101" aria-label="質問100のリンクをコピー" title="この質問のリンクをコピー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
  </article>
         </div>
         <div class="no-results" id="empty" hidden><strong>一致する質問はありません。</strong>検索語を変えるか、カテゴリを「すべて」に戻してください。</div>
@@ -725,6 +746,7 @@ function apply(){
   }
   result.innerHTML="<strong>"+count+"</strong> / "+cards.length+" 件";
   empty.hidden=count!==0;
+  document.querySelectorAll(".chapter-divider").forEach(ch=>{ch.hidden=!cards.some(c=>!c.hidden&&c.dataset.chapter===ch.dataset.chapter)});
   bag=[];
 }
 chips.forEach(ch=>ch.addEventListener("click",()=>{
